@@ -20,7 +20,125 @@
 }
 
 body {
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- Donen tatil arka plani ------------------------------------------- */
+/* Panorama + aynalanmis kopyalar ile kesintisiz (seamless) sonsuz kayma. */
+.pano-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pano-track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+  animation: pano-scroll 80s linear infinite;
+}
+
+.pano-slide {
+  height: 100%;
+  width: 100vw;
+  flex: 0 0 auto;
+  object-fit: cover;
+}
+
+.pano-slide.mirror {
+  transform: scaleX(-1);
+}
+
+/* Iki tam desen (A+Amir) kadar kaydirip basa donunce goruntu ozdes olur. */
+@keyframes pano-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Metin okunabilirligi icin uzerine yumusak bir katman. */
+.pano-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 250, 252, 0.55),
+    rgba(248, 250, 252, 0.4) 45%,
+    rgba(248, 250, 252, 0.72)
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  .pano-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(2, 6, 23, 0.7),
+      rgba(2, 6, 23, 0.55) 45%,
+      rgba(2, 6, 23, 0.85)
+    );
+  }
+}
+
+/* --- Yumusak giris animasyonlari ------------------------------------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float {
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pano-track,
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-float {
+    animation: none;
+  }
 }
