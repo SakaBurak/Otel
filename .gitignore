@@ -42,3 +42,7 @@ next-env.d.ts
 
 # yerel fiyat gecmisi verisi
 /data
+
+# AI agent config (yerel kullanim)
+CLAUDE.md
+AGENTS.md
